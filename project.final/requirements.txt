@@ -1,0 +1,8 @@
+Flask
+pymongo
+opencv-python
+deepface
+tensorflow
+numpy
+Pillow
+Werkzeug

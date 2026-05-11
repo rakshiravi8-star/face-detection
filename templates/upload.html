@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel-grid">
+    <div class="panel-card">
+        <h2>Upload Image</h2>
+        <p>Choose a visitor image and preview it before processing.</p>
+        <form method="post" enctype="multipart/form-data" class="form-card" id="upload-form">
+            <label class="input-label">Select image</label>
+            <input type="file" name="image" accept="image/*" class="file-input" id="image-input" required />
+            <div class="camera-actions">
+                <button type="button" class="button secondary" id="start-camera">Use Camera</button>
+                <button type="button" class="button secondary hidden" id="capture-photo">Capture Photo</button>
+                <button type="button" class="button secondary hidden" id="stop-camera">Stop Camera</button>
+            </div>
+            <button class="button primary" type="submit">Upload Image</button>
+            <video id="camera-stream" class="camera-video hidden" autoplay playsinline></video>
+            <canvas id="capture-canvas" class="hidden"></canvas>
+        </form>
+    </div>
+    <div class="panel-card preview-card">
+        <h3>Preview</h3>
+        {% if preview_url %}
+            <img src="{{ preview_url }}" alt="Upload preview" class="image-preview" />
+        {% else %}
+            <div class="placeholder-card">Upload an image to preview the result here.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

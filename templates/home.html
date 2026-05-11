@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-panel">
+    <div class="hero-copy">
+        <p class="eyebrow">AI Smart Home Security</p>
+        <h2>AI Smart Door Security System</h2>
+        <p class="body-text">Monitor entry with face detection, mask screening and trusted access control. Our dashboard logs every attempt so your team stays informed.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('upload') }}" class="button primary">Upload Image</a>
+            <a href="{{ url_for('dashboard') }}" class="button secondary">View Dashboard</a>
+        </div>
+    </div>
+    <div class="hero-panel-card">
+        <div class="status-card">
+            <span>System status</span>
+            <strong>Ready for detection</strong>
+            <p>Upload an image and let the AI validation pipeline decide access.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

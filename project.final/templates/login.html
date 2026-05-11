@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel-grid">
+    <div class="panel-card auth-card">
+        <h2>Login</h2>
+        <p>Access the AI Smart Door Security control panel.</p>
+        <form method="post" class="form-card auth-form">
+            <label class="input-label">Email</label>
+            <input type="email" name="email" placeholder="you@example.com" required />
+            <label class="input-label">Password</label>
+            <input type="password" name="password" placeholder="Password" required />
+            <button class="button primary" type="submit">Login</button>
+        </form>
+        <p class="auth-footer">No account yet? <a href="{{ url_for('signup') }}">Sign up</a></p>
+    </div>
+</section>
+{% endblock %}

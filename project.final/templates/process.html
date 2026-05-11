@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel-grid">
+    <div class="panel-card process-card">
+        <h2>Process Image</h2>
+        <p>Run the security workflow to detect faces, check mask wearing, and validate access.</p>
+        <form method="post" class="form-card">
+            <button class="button primary" type="submit" id="process-btn">Process Image</button>
+            <div id="loading" style="display: none; margin-top: 10px;">Processing... Please wait.</div>
+        </form>
+        {% if result %}
+            <div class="result-grid">
+                <div class="result-card">
+                    <span>Mask status</span>
+                    <strong>{{ result.mask_result }}</strong>
+                </div>
+                <div class="result-card">
+                    <span>Recognition</span>
+                    <strong>{{ result.recognition }}</strong>
+                </div>
+                <div class="result-card">
+                    <span>Access status</span>
+                    <strong class="status-pill {{ 'granted' if result.access_status == 'Granted' else 'denied' }}">{{ result.access_status }}</strong>
+                </div>
+                <div class="result-card full-width">
+                    <span>Processed at</span>
+                    <strong>{{ result.processed_at }}</strong>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    <div class="panel-card preview-card">
+        <h3>Current Upload</h3>
+        {% if preview_url %}
+            <img src="{{ preview_url }}" alt="Uploaded image" class="image-preview" />
+        {% else %}
+            <div class="placeholder-card">Upload an image first to run the process.</div>
+        {% endif %}
+        {% if result.face_image %}
+            <h3>Detected Faces</h3>
+            <img src="{{ result.face_image }}" alt="Face detection" class="image-preview" />
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

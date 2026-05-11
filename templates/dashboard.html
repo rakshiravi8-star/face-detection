@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel-full">
+    <div class="panel-card">
+        <div class="panel-header">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Recent visitor logs with access and image records.</p>
+            </div>
+            <button class="button secondary" onclick="loadLogs('all')">Refresh</button>
+        </div>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody id="log-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

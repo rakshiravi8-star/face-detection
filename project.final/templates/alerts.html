@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel-full">
+    <div class="panel-card">
+        <div class="panel-header">
+            <div>
+                <h2>Alerts</h2>
+                <p>Unknown visitors and denied access events are shown here.</p>
+            </div>
+            <button class="button secondary" onclick="loadLogs('alerts')">Refresh</button>
+        </div>
+        <div class="alert-grid" id="alert-grid"></div>
+    </div>
+</section>
+{% endblock %}
